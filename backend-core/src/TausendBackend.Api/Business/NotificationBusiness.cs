@@ -35,14 +35,18 @@ namespace TausendBackend.Api.Business
             _muteDao = muteDao;
         }
 
-        /// <summary>Client, 27 Oct: "Apagar notificaciones" on Gestionar central -- mutes this one
-        /// phone's push for this one panel, without affecting any other account/phone sharing
-        /// it.</summary>
-        public void SetNotificationMute(string deviceToken, string identifier, bool muted) =>
-            _muteDao.SetMuted(deviceToken, identifier, muted);
+        /// <summary>Client, 27 Oct, split into four categories (arm/disarm, robbery, assault,
+        /// everything else): mutes this one phone's push for this one panel, without affecting
+        /// any other account/phone sharing it. Category 0 keeps the original mute-everything
+        /// call.</summary>
+        public void SetNotificationMute(string deviceToken, string identifier, bool muted, int category) =>
+            _muteDao.SetMuted(deviceToken, identifier, muted, category);
 
-        public bool IsNotificationMuted(string deviceToken, string identifier) =>
-            _muteDao.IsMuted(deviceToken, identifier);
+        public int GetNotificationMuteMask(string deviceToken, string identifier) =>
+            _muteDao.GetMask(deviceToken, identifier);
+
+        public bool IsNotificationMuted(string deviceToken, string identifier, NotificationTypes type) =>
+            _muteDao.IsMuted(deviceToken, identifier, NotificationMuteCategory.For(type));
 
         public string SendEmergencyNotification(long deviceId)
         {
@@ -60,7 +64,7 @@ namespace TausendBackend.Api.Business
                         // Client, 27 Oct: "Apagar notificaciones" -- skip only the phones that
                         // muted this specific panel, not the account's other phones or other
                         // accounts sharing it.
-                        if (_muteDao.IsMuted(item.Token, identifier)) continue;
+                        if (_muteDao.IsMuted(item.Token, identifier, NotificationMuteCategory.For(NotificationTypes.Medical))) continue;
                         _notificationBuilder.NotificationType = NotificationTypes.Medical;
                         _notificationBuilder.DeviceToken = item.Token;
                         _notificationBuilder.OS = item.OS;
@@ -100,7 +104,7 @@ namespace TausendBackend.Api.Business
                         // muted this specific panel, not the account's other phones or other
                         // accounts sharing it. The event itself is still logged below regardless,
                         // this only withholds the push.
-                        if (_muteDao.IsMuted(item.Token, request.AlarmIdentifier)) continue;
+                        if (_muteDao.IsMuted(item.Token, request.AlarmIdentifier, NotificationMuteCategory.For((NotificationTypes)request.NotificationType))) continue;
                         _notificationBuilder.NotificationType = (NotificationTypes)request.NotificationType;
                         _notificationBuilder.AlarmParameter = request.AlarmParameter;
                         _notificationBuilder.EventType = request.EventType;

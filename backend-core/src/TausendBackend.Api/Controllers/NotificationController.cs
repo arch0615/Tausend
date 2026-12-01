@@ -153,7 +153,14 @@ namespace TausendBackend.Api.Controllers
                 res.InformNotFound($"Dispositivo {request.Identifier} no encontrado");
                 return res;
             }
-            _notificationBusiness.SetNotificationMute(request.DeviceToken, request.Identifier, request.Muted);
+            var category = NotificationMuteCategory.Parse(request.Category);
+            if (category < 0)
+            {
+                var res = new SimpleResponse();
+                res.InformWrongData("Categoría de notificación desconocida", 0);
+                return res;
+            }
+            _notificationBusiness.SetNotificationMute(request.DeviceToken, request.Identifier, request.Muted, category);
             return new SimpleResponse();
         }
 
@@ -173,7 +180,15 @@ namespace TausendBackend.Api.Controllers
                 res.InformNotFound($"Dispositivo {request.Identifier} no encontrado");
                 return res;
             }
-            return new NotificationMuteResponse { Muted = _notificationBusiness.IsNotificationMuted(request.DeviceToken, request.Identifier) };
+            var mask = _notificationBusiness.GetNotificationMuteMask(request.DeviceToken, request.Identifier);
+            return new NotificationMuteResponse
+            {
+                Muted = mask == NotificationMuteCategory.All,
+                MuteArmDisarm = (mask & NotificationMuteCategory.ArmDisarm) != 0,
+                MuteRobbery = (mask & NotificationMuteCategory.Robbery) != 0,
+                MuteAssault = (mask & NotificationMuteCategory.Assault) != 0,
+                MuteOther = (mask & NotificationMuteCategory.Other) != 0,
+            };
         }
 
         [HttpPost("EnumEvents")]

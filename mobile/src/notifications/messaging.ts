@@ -1,13 +1,17 @@
+import { getApps } from '@react-native-firebase/app';
 import {
   AuthorizationStatus,
   getInitialNotification,
   getMessaging,
   getToken,
+  isDeviceRegisteredForRemoteMessages,
   onMessage,
   onNotificationOpenedApp,
   onTokenRefresh,
+  registerDeviceForRemoteMessages,
   requestPermission,
   setBackgroundMessageHandler,
+  type Messaging,
 } from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import { Alert, Platform, Vibration } from 'react-native';
@@ -17,9 +21,27 @@ import { navigationRef } from '../navigation/navigationRef';
 
 const PLATFORM_OS: 'Android' | 'iOS' = Platform.OS === 'ios' ? 'iOS' : 'Android';
 
-async function registerCurrentToken(): Promise<void> {
+// The default app is created natively from the gitignored GoogleService-Info.plist /
+// google-services.json for alarmas-tausend-app. A checkout without those files has no app.
+// getMessaging() throws in that case and, because registerBackgroundHandler runs before the
+// first render, takes the whole JS runtime down. Push stays off until the config files are present.
+function messagingIfConfigured(): Messaging | null {
   try {
-    const token = await getToken(getMessaging());
+    if (getApps().length === 0) return null;
+    return getMessaging();
+  } catch {
+    return null;
+  }
+}
+
+async function registerCurrentToken(): Promise<void> {
+  const messaging = messagingIfConfigured();
+  if (!messaging) return;
+  try {
+    if (Platform.OS === 'ios' && !isDeviceRegisteredForRemoteMessages(messaging)) {
+      await registerDeviceForRemoteMessages(messaging);
+    }
+    const token = await getToken(messaging);
     await registerDeviceToken(token, PLATFORM_OS);
   } catch {
     // Best-effort -- see registerDeviceToken's own comment: this is safe to just retry on the
@@ -31,9 +53,11 @@ async function registerCurrentToken(): Promise<void> {
 // at launch (see AuthContext). Requests the platform's notification permission first; does
 // nothing further if the user declines.
 export async function initPushNotifications(): Promise<void> {
+  const messaging = messagingIfConfigured();
+  if (!messaging) return;
   try {
     if (Platform.OS === 'ios') {
-      const authStatus = await requestPermission(getMessaging());
+      const authStatus = await requestPermission(messaging);
       const enabled =
         authStatus === AuthorizationStatus.AUTHORIZED || authStatus === AuthorizationStatus.PROVISIONAL;
       if (!enabled) return;
@@ -50,7 +74,9 @@ export async function initPushNotifications(): Promise<void> {
 
 /** Call from a top-level effect (see AuthContext) -- returns the unsubscribe function. */
 export function subscribeToTokenRefresh(): () => void {
-  return onTokenRefresh(getMessaging(), () => {
+  const messaging = messagingIfConfigured();
+  if (!messaging) return () => {};
+  return onTokenRefresh(messaging, () => {
     registerCurrentToken();
   });
 }
@@ -59,8 +85,10 @@ export function subscribeToTokenRefresh(): () => void {
 // AccountService/Logout has nothing to delete, and the device keeps receiving this account's
 // notifications until some other account re-registers the same token.
 export async function getCurrentDeviceToken(): Promise<string | null> {
+  const messaging = messagingIfConfigured();
+  if (!messaging) return null;
   try {
-    return await getToken(getMessaging());
+    return await getToken(messaging);
   } catch {
     return null;
   }
@@ -77,7 +105,9 @@ function openFromNotification(): void {
 
 /** Foreground -> tapped a system notification while the app was backgrounded. */
 export function subscribeToNotificationOpen(): () => void {
-  return onNotificationOpenedApp(getMessaging(), () => {
+  const messaging = messagingIfConfigured();
+  if (!messaging) return () => {};
+  return onNotificationOpenedApp(messaging, () => {
     openFromNotification();
   });
 }
@@ -85,7 +115,9 @@ export function subscribeToNotificationOpen(): () => void {
 /** App was launched (from killed state) by tapping a notification -- call once, after the
  * navigation container is ready (see RootNavigator's onReady). */
 export async function handleInitialNotification(): Promise<void> {
-  const initial = await getInitialNotification(getMessaging());
+  const messaging = messagingIfConfigured();
+  if (!messaging) return;
+  const initial = await getInitialNotification(messaging);
   if (initial) openFromNotification();
 }
 
@@ -111,7 +143,9 @@ const URGENT_NOTIFICATION_TYPES = new Set([
 // backend's send. Without this handler, a foreground message was received and silently dropped;
 // nothing else in this file ever processed it.
 export function subscribeToForegroundMessages(): () => void {
-  return onMessage(getMessaging(), async (message) => {
+  const messaging = messagingIfConfigured();
+  if (!messaging) return () => {};
+  return onMessage(messaging, async (message) => {
     const title = message.notification?.title ?? '';
     const body = message.notification?.body ?? '';
     if (!title && !body) return;
@@ -164,5 +198,7 @@ export function subscribeToForegroundMessages(): () => void {
 // "notification" block (not "data") is what makes Android/iOS show a system notification while
 // backgrounded, and that happens natively without this handler running at all.
 export function registerBackgroundHandler(): void {
-  setBackgroundMessageHandler(getMessaging(), async () => {});
+  const messaging = messagingIfConfigured();
+  if (!messaging) return;
+  setBackgroundMessageHandler(messaging, async () => {});
 }

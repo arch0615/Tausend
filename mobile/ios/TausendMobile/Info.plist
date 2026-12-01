@@ -24,19 +24,48 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
+		<!--
+		  Debug builds call the API at http://157.230.209.102 (src/api/client.ts). ATS ignores
+		  exception domains that are raw IP addresses, so that host needs NSAllowsArbitraryLoads.
+		  On iOS 10+, that key is ignored whenever NSAllowsLocalNetworking is also present, so the
+		  Debug configuration sets arbitrary loads alone. ALLOW_INSECURE_HTTP is Debug-only.
+		  Release keeps arbitrary loads off and allows the panel's local setup address only.
+		-->
+#if ALLOW_INSECURE_HTTP
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+#else
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
+#endif
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used only to connect to your alarm panel's Wi-Fi network during setup -- iOS requires location permission for this, even though this app does not use your location.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Needed to send your Wi-Fi network name and password directly to your alarm panel over its local setup network.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your location is used while the app is open to share where you are when you send an emergency alert, and to connect to your alarm panel's Wi-Fi during setup.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Your location is used while the app is open to share where you are when you send an emergency alert, and to connect to your alarm panel's Wi-Fi during setup. This app does not track your location in the background.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Select a logo from your photo library to display on your alarm panel.</string>
+	<key>RCTNewArchEnabled</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>SpaceMono-Bold.ttf</string>
+		<string>SpaceMono-Regular.ttf</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
@@ -56,10 +85,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>UIAppFonts</key>
-	<array>
-		<string>SpaceMono-Bold.ttf</string>
-		<string>SpaceMono-Regular.ttf</string>
-	</array>
 </dict>
 </plist>

@@ -40,8 +40,8 @@ const mockGetNotificationMute = jest.fn();
 const mockSetNotificationMute = jest.fn();
 jest.mock('../src/api/notifications', () => ({
   getNotificationMute: (identifier: string, token: string) => mockGetNotificationMute(identifier, token),
-  setNotificationMute: (identifier: string, token: string, muted: boolean) =>
-    mockSetNotificationMute(identifier, token, muted),
+  setNotificationMute: (identifier: string, token: string, category: string, muted: boolean) =>
+    mockSetNotificationMute(identifier, token, category, muted),
 }));
 jest.mock('../src/auth/AuthContext', () => ({
   useAuth: () => ({
@@ -68,7 +68,10 @@ jest.mock('../src/auth/AuthContext', () => ({
 
 beforeEach(() => {
   mockGetCurrentDeviceToken.mockReset().mockResolvedValue('mock-device-token');
-  mockGetNotificationMute.mockReset().mockResolvedValue({ State: 0, Code: 0, Message: 'OK', Muted: false });
+  mockGetNotificationMute.mockReset().mockResolvedValue({
+    State: 0, Code: 0, Message: 'OK', Muted: false,
+    MuteArmDisarm: false, MuteRobbery: false, MuteAssault: false, MuteOther: false,
+  });
   mockSetNotificationMute.mockReset().mockResolvedValue({ State: 0, Code: 0, Message: 'OK' });
 });
 
@@ -179,10 +182,9 @@ describe('Gestionar central, IP panel, the two account-wide actions', () => {
 });
 
 /**
- * Client, 27 Oct: "Apagar notificaciones" on Gestionar central -- mutes push for this one panel
- * on this one phone only. These tests pin: the button reflects the real state fetched from the
- * server on open (not just a locally-guessed default), muting asks for confirmation first and
- * sends this phone's own token, and un-muting does not ask and just sends the opposite call.
+ * Four per-phone mute buttons on Gestionar central. Each one mutes only that category on this
+ * phone. The label comes from the server, muting asks for confirmation first, and turning a
+ * category back on does not.
  */
 describe('Gestionar central, IP panel, notification mute', () => {
   function pressButton(tree: ReactTestRenderer.ReactTestRenderer, label: string) {
@@ -198,25 +200,31 @@ describe('Gestionar central, IP panel, notification mute', () => {
   });
   afterEach(() => alertSpy.mockRestore());
 
-  it('shows "turn off" when the server reports this phone as not muted', async () => {
-    mockGetNotificationMute.mockResolvedValue({ State: 0, Code: 0, Message: 'OK', Muted: false });
+  it('shows every category as "turn off" when this phone has none muted', async () => {
     const l = labels(await render('ip', 7));
-    expect(l).toContain('Apagar notificaciones');
-    expect(l).not.toContain('Encender notificaciones');
+    expect(l).toContain('Apagar notificaciones de armado y desarmado');
+    expect(l).toContain('Apagar notificaciones de robo');
+    expect(l).toContain('Apagar notificaciones de asalto');
+    expect(l).toContain('Apagar demás notificaciones');
+    expect(l).not.toContain('Encender notificaciones de robo');
     expect(mockGetNotificationMute).toHaveBeenCalledWith('CPF6951000298001', 'mock-device-token');
   });
 
-  it('shows "turn on" when the server reports this phone as already muted', async () => {
-    mockGetNotificationMute.mockResolvedValue({ State: 0, Code: 0, Message: 'OK', Muted: true });
+  it('shows "turn on" only for the categories the server reports as muted', async () => {
+    mockGetNotificationMute.mockResolvedValue({
+      State: 0, Code: 0, Message: 'OK', Muted: false,
+      MuteArmDisarm: true, MuteRobbery: false, MuteAssault: false, MuteOther: true,
+    });
     const l = labels(await render('ip', 7));
-    expect(l).toContain('Encender notificaciones');
-    expect(l).not.toContain('Apagar notificaciones');
+    expect(l).toContain('Encender notificaciones de armado y desarmado');
+    expect(l).toContain('Apagar notificaciones de robo');
+    expect(l).toContain('Apagar notificaciones de asalto');
+    expect(l).toContain('Encender demás notificaciones');
   });
 
-  it('confirms before muting, then sends this phone\'s own identifier and token', async () => {
-    mockGetNotificationMute.mockResolvedValue({ State: 0, Code: 0, Message: 'OK', Muted: false });
+  it('confirms before muting one category, then sends this phone\'s own token and that category', async () => {
     const tree = await render('ip', 7);
-    pressButton(tree, 'Apagar notificaciones');
+    pressButton(tree, 'Apagar notificaciones de robo');
     expect(alertSpy).toHaveBeenCalledWith(
       'Atención',
       'Ésta acción solo apaga las notificaciones en éste dispositivo',
@@ -224,23 +232,22 @@ describe('Gestionar central, IP panel, notification mute', () => {
     );
     expect(mockSetNotificationMute).not.toHaveBeenCalled();
 
-    // Simulates the user tapping the dialog's own OK button, not the screen's button again.
     const onOk = alertSpy.mock.calls[0][2][0].onPress;
     await ReactTestRenderer.act(async () => onOk());
-    expect(mockSetNotificationMute).toHaveBeenCalledWith('CPF6951000298001', 'mock-device-token', true);
+    expect(mockSetNotificationMute).toHaveBeenCalledWith('CPF6951000298001', 'mock-device-token', 'Robbery', true);
   });
 
-  it('un-mutes directly, with no confirmation dialog', async () => {
-    mockGetNotificationMute.mockResolvedValue({ State: 0, Code: 0, Message: 'OK', Muted: true });
+  it('un-mutes one category directly, with no confirmation dialog', async () => {
+    mockGetNotificationMute.mockResolvedValue({
+      State: 0, Code: 0, Message: 'OK', Muted: false,
+      MuteArmDisarm: false, MuteRobbery: true, MuteAssault: false, MuteOther: false,
+    });
     const tree = await render('ip', 7);
-    // Not pressButton here: unlike every other button on this screen, this one's own onPress
-    // calls an async function (applyMute) directly rather than a sync Alert.alert -- pressButton's
-    // sync act() wrapper can't track that work, so this awaits it directly instead.
-    const textNode = tree.root.findAllByType(Text).find((n) => n.props.children === 'Encender notificaciones')!;
+    const textNode = tree.root.findAllByType(Text).find((n) => n.props.children === 'Encender notificaciones de robo')!;
     let node = textNode;
     while (typeof node.props.onPress !== 'function') node = node.parent!;
     await ReactTestRenderer.act(async () => node.props.onPress());
     expect(alertSpy).not.toHaveBeenCalled();
-    expect(mockSetNotificationMute).toHaveBeenCalledWith('CPF6951000298001', 'mock-device-token', false);
+    expect(mockSetNotificationMute).toHaveBeenCalledWith('CPF6951000298001', 'mock-device-token', 'Robbery', false);
   });
 });

@@ -14,6 +14,8 @@ module.exports = {
   },
   getMessaging: () => ({}),
   getToken: () => Promise.resolve('test-fcm-token'),
+  isDeviceRegisteredForRemoteMessages: () => true,
+  registerDeviceForRemoteMessages: () => Promise.resolve(),
   requestPermission: () => Promise.resolve(1),
   onTokenRefresh: () => noopUnsubscribe,
   onMessage: () => noopUnsubscribe,

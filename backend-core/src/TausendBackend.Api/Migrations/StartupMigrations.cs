@@ -736,9 +736,11 @@ namespace TausendBackend.Api.Migrations
             """,
 
             // Client, 27 Oct: "Apagar notificaciones" on Gestionar central -- mutes one phone's
-            // push for one panel without touching any other phone/account sharing it. A row's mere
-            // existence means muted; see MutedPanelNotifications.sql for why there is no DB-level
-            // uniqueness constraint on (DeviceToken, Identifier).
+            // push for one panel without touching any other phone/account sharing it. See
+            // MutedPanelNotifications.sql for why there is no DB-level uniqueness constraint on
+            // (DeviceToken, Identifier). MuteMask is a bit field: 1 arm/disarm, 2 robbery,
+            // 4 assault, 8 everything else. A row from the original all-or-nothing mute is
+            // backfilled to 15 so it still suppresses every category.
             """
             IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE Name = N'MutedPanelNotifications')
             BEGIN
@@ -746,21 +748,47 @@ namespace TausendBackend.Api.Migrations
                 (
                     [MutedPanelNotificationId] BIGINT NOT NULL PRIMARY KEY IDENTITY(1,1),
                     DeviceToken NVARCHAR(500) NOT NULL,
-                    [Identifier] NVARCHAR(20) NOT NULL
+                    [Identifier] NVARCHAR(20) NOT NULL,
+                    MuteMask TINYINT NOT NULL CONSTRAINT DF_MutedPanelNotifications_MuteMask DEFAULT 15
                 )
+            END
+            """,
+            """
+            IF COL_LENGTH('dbo.MutedPanelNotifications', 'MuteMask') IS NULL
+            BEGIN
+                ALTER TABLE dbo.MutedPanelNotifications
+                    ADD MuteMask TINYINT NOT NULL CONSTRAINT DF_MutedPanelNotifications_MuteMask DEFAULT 15
             END
             """,
             """
             CREATE OR ALTER PROCEDURE [dbo].[SetNotificationMute]
                 @DeviceToken NVARCHAR(500),
                 @Identifier NVARCHAR(20),
-                @Muted BIT
+                @Muted BIT,
+                @Category INT = 0
             AS BEGIN
-                IF @Muted = 1 BEGIN
-                    IF NOT EXISTS (SELECT 1 FROM MutedPanelNotifications WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier)
-                        INSERT INTO MutedPanelNotifications(DeviceToken, Identifier) VALUES (@DeviceToken, @Identifier)
+                -- Category 0 is the original all-or-nothing toggle.
+                IF @Category = 0 BEGIN
+                    IF @Muted = 1 BEGIN
+                        IF NOT EXISTS (SELECT 1 FROM MutedPanelNotifications WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier)
+                            INSERT INTO MutedPanelNotifications(DeviceToken, Identifier, MuteMask) VALUES (@DeviceToken, @Identifier, 15)
+                        ELSE
+                            UPDATE MutedPanelNotifications SET MuteMask = 15 WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier
+                    END ELSE BEGIN
+                        DELETE FROM MutedPanelNotifications WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier
+                    END
+                    SELECT 1
+                    RETURN
+                END
+                IF NOT EXISTS (SELECT 1 FROM MutedPanelNotifications WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier) BEGIN
+                    IF @Muted = 1
+                        INSERT INTO MutedPanelNotifications(DeviceToken, Identifier, MuteMask) VALUES (@DeviceToken, @Identifier, @Category)
                 END ELSE BEGIN
-                    DELETE FROM MutedPanelNotifications WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier
+                    UPDATE MutedPanelNotifications
+                    SET MuteMask = CAST(CASE WHEN @Muted = 1 THEN MuteMask | @Category ELSE MuteMask & ~@Category END AS TINYINT)
+                    WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier
+                    DELETE FROM MutedPanelNotifications
+                    WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier AND MuteMask = 0
                 END
                 SELECT 1
             END
@@ -768,11 +796,25 @@ namespace TausendBackend.Api.Migrations
             """
             CREATE OR ALTER PROCEDURE [dbo].[IsNotificationMuted]
                 @DeviceToken NVARCHAR(500),
-                @Identifier NVARCHAR(20)
+                @Identifier NVARCHAR(20),
+                @Category INT
             AS BEGIN
                 SELECT CASE WHEN EXISTS (
-                    SELECT 1 FROM MutedPanelNotifications WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier
+                    SELECT 1 FROM MutedPanelNotifications
+                    WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier
+                      AND @Category <> 0 AND (MuteMask & @Category) = @Category
                 ) THEN CAST(1 AS BIT) ELSE CAST(0 AS BIT) END
+            END
+            """,
+            """
+            CREATE OR ALTER PROCEDURE [dbo].[GetNotificationMute]
+                @DeviceToken NVARCHAR(500),
+                @Identifier NVARCHAR(20)
+            AS BEGIN
+                SELECT ISNULL((
+                    SELECT TOP 1 MuteMask FROM MutedPanelNotifications
+                    WHERE DeviceToken = @DeviceToken AND Identifier = @Identifier
+                ), 0)
             END
             """,
         };

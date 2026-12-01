@@ -8,6 +8,12 @@ require Pod::Executable.execute_command('node', ['-p',
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
+# Firebase's Swift Package products cannot be linked statically, which is
+# React Native's default. CocoaPods supplies Firebase instead. Turning every
+# pod into a framework hides the React module from AppDelegate.swift, so only
+# the Objective-C libraries Firebase's Swift pods import get module maps.
+$RNFirebaseDisableSPM = true
+
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
@@ -15,6 +21,10 @@ if linkage != nil
 end
 
 target 'TausendMobile' do
+  pod 'GoogleUtilities', :modular_headers => true
+  pod 'GoogleDataTransport', :modular_headers => true
+  pod 'nanopb', :modular_headers => true
+
   config = use_native_modules!
 
   use_react_native!(
@@ -24,11 +34,65 @@ target 'TausendMobile' do
   )
 
   post_install do |installer|
+    # CocoaPods links each pod with -l"AsyncStorage" and the rest, but it does
+    # not make the app target depend on Pods-TausendMobile. Xcode then links
+    # the app before those static libraries exist and reports
+    # "Library 'AsyncStorage' not found" against TausendMobile.xcodeproj.
+    # The dependency has to be re-added here because pod install regenerates
+    # the Pods target identifier.
+    user_project = installer.aggregate_targets.first.user_project
+    pods_project = installer.pods_project
+    pods_ref = user_project.reference_for_path(pods_project.path)
+    unless pods_ref
+      pods_ref = user_project.main_group.new_reference(pods_project.path)
+      pods_ref.name = 'Pods.xcodeproj'
+      pods_ref.last_known_file_type = 'wrapper.pb-project'
+      product_group = user_project.main_group.new_group('PodProducts')
+      attribute = Xcodeproj::Project::Object::PBXProject.references_by_keys_attributes.find { |attr| attr.name == :project_references }
+      project_reference = Xcodeproj::Project::ObjectDictionary.new(attribute, user_project.root_object)
+      project_reference[:project_ref] = pods_ref
+      project_reference[:product_group] = product_group
+      user_project.root_object.project_references << project_reference
+    end
+    app_target = user_project.targets.find { |target| target.name == 'TausendMobile' }
+    pods_target = pods_project.targets.find { |target| target.name == 'Pods-TausendMobile' }
+    app_target.add_dependency(pods_target)
+    user_project.save
+
     react_native_post_install(
       installer,
       config[:reactNativePath],
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # `import React` looks for React.framework. The prebuilt one is inside an
+    # xcframework slice, and the copy into XCFrameworkIntermediates does not
+    # exist until that pod has already been built, so Xcode reports
+    # "No such module 'React'" in AppDelegate.swift. Point the app target at
+    # the slice that is already on disk.
+    Dir.glob(File.join(__dir__, 'Pods/Target Support Files/Pods-TausendMobile/*.xcconfig')).each do |xcconfig_path|
+      contents = File.read(xcconfig_path)
+      contents = contents.gsub('"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt"', '')
+      # These module maps are also written into the archive products directory,
+      # but only after that pod target builds. Archive compiles AppDelegate
+      # first and fails with "module map file ... not found". The copies under
+      # Headers/Public are already on disk.
+      %w[AsyncStorage FirebaseCoreInternal RNScreens].each do |pod_name|
+        contents = contents.gsub(
+          "\"${PODS_CONFIGURATION_BUILD_DIR}/#{pod_name}/#{pod_name}.modulemap\"",
+          "\"${PODS_ROOT}/Headers/Public/#{pod_name}/#{pod_name}.modulemap\""
+        )
+      end
+      marker = 'React.xcframework/ios-arm64"'
+      unless contents.include?(marker)
+        contents << <<~XCCONFIG
+
+          FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*] = $(inherited) "${PODS_ROOT}/React-Core-prebuilt/React.xcframework/ios-arm64"
+          FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*] = $(inherited) "${PODS_ROOT}/React-Core-prebuilt/React.xcframework/ios-arm64_x86_64-simulator"
+        XCCONFIG
+      end
+      File.write(xcconfig_path, contents)
+    end
   end
 end

@@ -12,7 +12,7 @@ namespace TausendBackend.Api.Dao
             _db = db;
         }
 
-        public void SetMuted(string deviceToken, string identifier, bool muted)
+        public void SetMuted(string deviceToken, string identifier, bool muted, int category)
         {
             _db.OpenConnection();
             try
@@ -21,6 +21,7 @@ namespace TausendBackend.Api.Dao
                 _db.AddStringParameter(sqlCommand, "DeviceToken", deviceToken);
                 _db.AddStringParameter(sqlCommand, "Identifier", identifier);
                 _db.AddBoolParameter(sqlCommand, "Muted", muted);
+                _db.AddIntParameter(sqlCommand, "Category", category);
                 sqlCommand.ExecuteScalar();
                 _db.CommitTransaction();
             }
@@ -35,7 +36,7 @@ namespace TausendBackend.Api.Dao
             }
         }
 
-        public bool IsMuted(string deviceToken, string identifier)
+        public bool IsMuted(string deviceToken, string identifier, int category)
         {
             _db.OpenConnection();
             try
@@ -43,7 +44,31 @@ namespace TausendBackend.Api.Dao
                 var sqlCommand = _db.CreateStoredProcedureCommand("dbo.IsNotificationMuted");
                 _db.AddStringParameter(sqlCommand, "DeviceToken", deviceToken);
                 _db.AddStringParameter(sqlCommand, "Identifier", identifier);
+                _db.AddIntParameter(sqlCommand, "Category", category);
                 var res = (bool)sqlCommand.ExecuteScalar()!;
+                _db.CommitTransaction();
+                return res;
+            }
+            catch
+            {
+                _db.RollbackTransaction();
+                throw;
+            }
+            finally
+            {
+                _db.CloseConnection();
+            }
+        }
+
+        public int GetMask(string deviceToken, string identifier)
+        {
+            _db.OpenConnection();
+            try
+            {
+                var sqlCommand = _db.CreateStoredProcedureCommand("dbo.GetNotificationMute");
+                _db.AddStringParameter(sqlCommand, "DeviceToken", deviceToken);
+                _db.AddStringParameter(sqlCommand, "Identifier", identifier);
+                var res = Convert.ToInt32(sqlCommand.ExecuteScalar());
                 _db.CommitTransaction();
                 return res;
             }

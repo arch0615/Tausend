@@ -10,7 +10,7 @@ import { useLocale } from '../../i18n/LocaleContext';
 import { useAuth } from '../../auth/AuthContext';
 import { usePanels } from '../../panels/PanelContext';
 import { blockPin, deleteDeviceSms, disassociateCentral, updateDevice, updateDeviceSms } from '../../api/device';
-import { getNotificationMute, setNotificationMute } from '../../api/notifications';
+import { getNotificationMute, setNotificationMute, type NotificationMuteCategory, type NotificationMuteResponse } from '../../api/notifications';
 import { getCurrentDeviceToken } from '../../notifications/messaging';
 import { ResponseState } from '../../api/types';
 import { describeCommandException, describeCommandFailure } from '../../panels/commandFeedback';
@@ -19,6 +19,31 @@ import { Banner } from '../../components/Banner';
 import type { MainStackParamList } from '../../navigation/types';
 
 type Props = NativeStackScreenProps<MainStackParamList, 'ManagePanel'>;
+
+const MUTE_CATEGORIES: { id: NotificationMuteCategory; offKey: string; onKey: string }[] = [
+  { id: 'ArmDisarm', offKey: 'Turn off arm and disarm notifications', onKey: 'Turn on arm and disarm notifications' },
+  { id: 'Robbery', offKey: 'Turn off robbery notifications', onKey: 'Turn on robbery notifications' },
+  { id: 'Assault', offKey: 'Turn off assault notifications', onKey: 'Turn on assault notifications' },
+  { id: 'Other', offKey: 'Turn off other notifications', onKey: 'Turn on other notifications' },
+];
+
+type MuteState = Record<NotificationMuteCategory, boolean>;
+
+const NO_MUTES: MuteState = { ArmDisarm: false, Robbery: false, Assault: false, Other: false };
+
+function mutesFromResponse(res: NotificationMuteResponse): MuteState {
+  const categorized = [res.MuteArmDisarm, res.MuteRobbery, res.MuteAssault, res.MuteOther].some((value) => typeof value === 'boolean');
+  if (!categorized) {
+    const all = !!res.Muted;
+    return { ArmDisarm: all, Robbery: all, Assault: all, Other: all };
+  }
+  return {
+    ArmDisarm: !!res.MuteArmDisarm,
+    Robbery: !!res.MuteRobbery,
+    Assault: !!res.MuteAssault,
+    Other: !!res.MuteOther,
+  };
+}
 
 export function ManagePanelScreen({ route, navigation }: Props) {
   const { colors, typography, spacing } = useTheme();
@@ -52,12 +77,11 @@ export function ManagePanelScreen({ route, navigation }: Props) {
   const [pin, setPin] = useState(savedPin);
   const [updating, setUpdating] = useState(false);
 
-  // Client, 27 Oct: "Apagar notificaciones" -- muted/mutePending track this screen's view of the
-  // backend-enforced mute (see api/notifications.ts), keyed on this phone's own FCM token so the
-  // toggle reflects THIS device's state, not some other phone sharing the same panel.
-  const [muted, setMuted] = useState(false);
+  // Each category is muted for this phone's own FCM token, so the buttons reflect THIS device
+  // and never another phone that shares the panel.
+  const [muted, setMuted] = useState<MuteState>(NO_MUTES);
   const [muteLoading, setMuteLoading] = useState(true);
-  const [mutePending, setMutePending] = useState(false);
+  const [mutePending, setMutePending] = useState<NotificationMuteCategory | null>(null);
 
   useEffect(() => {
     if (!panel) return;
@@ -70,7 +94,7 @@ export function ManagePanelScreen({ route, navigation }: Props) {
       }
       try {
         const res = await getNotificationMute(panel.identifier, token);
-        if (!cancelled && res.State === ResponseState.OK) setMuted(res.Muted);
+        if (!cancelled && res.State === ResponseState.OK) setMuted(mutesFromResponse(res));
       } finally {
         if (!cancelled) setMuteLoading(false);
       }
@@ -132,26 +156,26 @@ export function ManagePanelScreen({ route, navigation }: Props) {
     }
   }
 
-  // Client, 27 Oct: muting shows a confirmation first (it is easy to forget this is per-phone,
-  // not per-account, and think notifications are off for everyone) -- un-muting does not, since
-  // turning notifications back on is the safe/reversible direction.
-  function confirmMute() {
+  // Muting shows a confirmation first (it is easy to forget this is per-phone, not per-account,
+  // and think notifications are off for everyone) -- un-muting does not, since turning
+  // notifications back on is the safe direction.
+  function confirmMute(category: NotificationMuteCategory) {
     Alert.alert(t('Attention'), t('This action only turns off notifications on this device.'), [
-      { text: t('OK'), onPress: () => applyMute(true) },
+      { text: t('OK'), onPress: () => applyMute(category, true) },
     ]);
   }
 
-  async function applyMute(nextMuted: boolean) {
+  async function applyMute(category: NotificationMuteCategory, nextMuted: boolean) {
     if (!panel) return;
     setError(null);
-    setMutePending(true);
+    setMutePending(category);
     try {
       const token = await getCurrentDeviceToken();
       if (!token) {
         setError(t('Could not reach the server.'));
         return;
       }
-      const res = await setNotificationMute(panel.identifier, token, nextMuted);
+      const res = await setNotificationMute(panel.identifier, token, category, nextMuted);
       if (res.State === ResponseState.UNAUTHORIZED) {
         logout();
         return;
@@ -160,11 +184,11 @@ export function ManagePanelScreen({ route, navigation }: Props) {
         setError(res.Message || t('Could not complete this action.'));
         return;
       }
-      setMuted(nextMuted);
+      setMuted((current) => ({ ...current, [category]: nextMuted }));
     } catch {
       setError(t('Could not reach the server.'));
     } finally {
-      setMutePending(false);
+      setMutePending(null);
     }
   }
 
@@ -284,13 +308,17 @@ export function ManagePanelScreen({ route, navigation }: Props) {
         />
       </Card>
 
-      <View style={{ marginTop: spacing.lg }}>
-        <PrimaryButton
-          title={muted ? t('Turn notifications on') : t('Turn notifications off')}
-          onPress={() => (muted ? applyMute(false) : confirmMute())}
-          loading={muteLoading || mutePending}
-          tone={muted ? 'danger' : 'accent'}
-        />
+      <View style={{ marginTop: spacing.lg, gap: spacing.sm }}>
+        {MUTE_CATEGORIES.map((category) => (
+          <PrimaryButton
+            key={category.id}
+            title={t(muted[category.id] ? category.onKey : category.offKey)}
+            onPress={() => (muted[category.id] ? applyMute(category.id, false) : confirmMute(category.id))}
+            loading={muteLoading || mutePending === category.id}
+            disabled={mutePending !== null && mutePending !== category.id}
+            tone={muted[category.id] ? 'danger' : 'accent'}
+          />
+        ))}
       </View>
 
       <View style={{ marginTop: spacing.sm }}>

@@ -186,7 +186,7 @@ export function SetPanelLogoScreen() {
             />
 
             <Text style={[typography.label, { color: colors.onDarkDim, marginTop: spacing.lg, marginBottom: spacing.xs }]}>
-              {t('Logo 1 (portrait, splash screen)')}
+              {t('Logo 1 (portrait, login screen)')}
             </Text>
             <PrimaryButton title={t('Choose image')} onPress={() => pickImage(setLogo1)} tone="outline" disabled={submitting} />
             {logo1 && (

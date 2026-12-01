@@ -1,39 +1,20 @@
-# Push notifications -- status
+# Push notifications
 
-What's built and working today:
-- `src/api/notifications.ts` -- `registerDeviceToken(token, os)`, calling the backend's existing
-  `AccountService/CreateAccountDeviceToken` endpoint (idempotent upsert, already implemented
-  server-side, confirmed against `backend-core`).
-- `src/notifications/permissions.ts` -- `requestNotificationPermission()`, the Android 13+
-  runtime `POST_NOTIFICATIONS` permission request. Declared in `AndroidManifest.xml`.
+The client is wired to the Firebase project `alarmas-tausend-app` (package / bundle
+`com.alarmastausend.tausend`).
 
-What's blocked, and why:
-- The actual FCM wiring (`@react-native-firebase/app` + `@react-native-firebase/messaging`,
-  `getToken()`/`onTokenRefresh()`/`onMessage()`/`setBackgroundMessageHandler()`/
-  `onNotificationOpenedApp()`) has not been installed or written yet.
-- There is no real Firebase project configuration anywhere in this app: no `google-services.json`
-  (Android) or `GoogleService-Info.plist` (iOS) registered for this app's package name
-  (`com.alarmastausend.tausend`), and the backend's own Firebase service-account credentials
-  (`Firebase:CredentialsPath` in `backend-core`'s `appsettings.json`) are a placeholder path with
-  no file behind it.
-- Installing the native Firebase package and applying its required Gradle plugin without a real
-  `google-services.json` present makes the Android build fail outright (the plugin errors out if
-  the file is missing) -- so that step is deliberately deferred until the config file exists,
-  rather than committing something that breaks every subsequent day's build.
+What the app does:
+- `src/notifications/messaging.ts` registers the FCM token with
+  `AccountService/CreateAccountDeviceToken` after login, refreshes it, and routes a notification
+  tap to Home. Foreground alarms are shown with Notifee.
+- Android reads `android/app/google-services.json`. iOS reads `ios/GoogleService-Info.plist` and
+  `FirebaseApp.configure()` in `AppDelegate.swift`. Both files are gitignored. Debug uses
+  `aps-environment` development; Release uses production.
+- iOS calls `registerDeviceForRemoteMessages` before `getToken`. An Apple Silicon simulator cannot
+  complete that step (APNs does not answer), so a simulator run proves Firebase is configured but
+  cannot prove remote delivery. A physical iPhone can.
 
-To finish this once credentials exist:
-1. Add `com.alarmastausend.tausend` as an app in the Firebase console (existing `lomo-tausend`
-   project or a new one) and download `google-services.json` / `GoogleService-Info.plist`.
-2. Generate a Firebase service-account key for the backend and point
-   `Firebase:CredentialsPath` at it.
-3. `npm install @react-native-firebase/app @react-native-firebase/messaging`, add the Gradle
-   classpath + plugin application, drop in the two config files, add the iOS `AppDelegate.swift`
-   configure call.
-4. Call `requestNotificationPermission()` + `messaging().getToken()` after login (and on
-   `onTokenRefresh()`), passing the result to `registerDeviceToken()`.
-5. Wire `onMessage()` (foreground) and `setBackgroundMessageHandler()` (background/quit state).
-6. Wire `onNotificationOpenedApp()` / `getInitialNotification()` to route a tap somewhere useful.
-   The backend's FCM payload only includes a `data.type` field (the `NotificationTypes` enum
-   name, e.g. `"Panic"`, `"Medical"`) -- there's no `DeviceId`/`AlarmIdentifier` in the payload, so
-   a tap can route to a general screen (e.g. Events) but not deep-link to a specific panel without
-   a backend payload change.
+Still required outside this repo before a phone actually receives an alarm:
+- An APNs authentication key uploaded to Firebase Cloud Messaging for `alarmas-tausend-app`.
+- The backend service account at `Firebase:CredentialsPath` (`firebase-adminsdk.json`). That file
+  is not in the repo, so the server cannot send yet.

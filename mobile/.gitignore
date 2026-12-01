@@ -78,6 +78,10 @@ android/replay_pid*.log
 android/app/google-services.json
 ios/GoogleService-Info.plist
 
+# Local production signing material. The upload keystore lives here; android/keystore.properties
+# points at it. Never commit this folder.
+/release-signing/
+
 # Yarn
 .yarn/*
 !.yarn/patches

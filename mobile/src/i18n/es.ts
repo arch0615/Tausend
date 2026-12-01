@@ -266,7 +266,7 @@ export const es: Record<string, string> = {
   'Set custom logo': 'Logo personalizado',
   "Enter the panel's identifier and its 4-digit user PIN, then choose the logos to show instead of the default Tausend look. You can change one or both.":
     'Ingresa el identificador de la central y su código de usuario de 4 dígitos, luego elige los logos que se mostrarán en lugar del diseño predeterminado de Tausend. Puedes cambiar uno o ambos.',
-  'Logo 1 (portrait, splash screen)': 'Logo 1 (vertical, pantalla de inicio)',
+  'Logo 1 (portrait, login screen)': 'Logo 1 (vertical, inicio de sesión)',
   'Logo 2 (landscape, home screen banner)': 'Logo 2 (horizontal, banner de la pantalla principal)',
   'Choose image': 'Elegir imagen',
   'Save logos': 'Guardar logos',
@@ -468,10 +468,16 @@ export const es: Record<string, string> = {
   Unlink: 'Desvincular',
   'Could not unlink this panel.': 'No se pudo desvincular esta central.',
 
-  // ManagePanelScreen.tsx, "Apagar notificaciones" (client, 27 Oct). Spanish strings match the
-  // client's own mockup wording exactly.
-  'Turn notifications off': 'Apagar notificaciones',
-  'Turn notifications on': 'Encender notificaciones',
+  // ManagePanelScreen.tsx. Each category is muted on this phone only. Spanish matches the
+  // client's mockup wording.
+  'Turn off arm and disarm notifications': 'Apagar notificaciones de armado y desarmado',
+  'Turn on arm and disarm notifications': 'Encender notificaciones de armado y desarmado',
+  'Turn off robbery notifications': 'Apagar notificaciones de robo',
+  'Turn on robbery notifications': 'Encender notificaciones de robo',
+  'Turn off assault notifications': 'Apagar notificaciones de asalto',
+  'Turn on assault notifications': 'Encender notificaciones de asalto',
+  'Turn off other notifications': 'Apagar demás notificaciones',
+  'Turn on other notifications': 'Encender demás notificaciones',
   'This action only turns off notifications on this device.': 'Ésta acción solo apaga las notificaciones en éste dispositivo',
   // Client mockup, 20 Oct: "BLOQUEAR CENTRAL: Change to DESVINCULAR PARA TODOS" /
   // "REESTABLECER CENTRAL: Change to ELIMINAR PARA TODOS". The first is a title and button rename

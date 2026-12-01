@@ -15,8 +15,9 @@
 // Debug builds instead hit the backend directly over plain HTTP at its public IP
 // (157.230.209.102) -- nginx's port-80 default server answers there for any Host it doesn't have
 // a dedicated site for, so this needs no SSH tunnel and works from any network, unlike the
-// previous 10.0.2.2-tunnel setup. Cleartext is fine for this dev-only path (see the debug-only
-// network_security_config.xml override); it's exactly what production must NOT do.
+// previous 10.0.2.2-tunnel setup. Cleartext is fine for this dev-only path (Android: the debug
+// network_security_config.xml override; iOS: ALLOW_INSECURE_HTTP on the Debug configuration,
+// because ATS will not exempt a raw IP). It's exactly what production must NOT do.
 const API_BASE = __DEV__ ? 'http://157.230.209.102' : 'https://app.alarmastausend.com/api';
 
 let currentAccessToken: string | null = null;

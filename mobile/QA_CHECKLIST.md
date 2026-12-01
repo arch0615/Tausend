@@ -59,12 +59,11 @@ endpoint, and handles the UNAUTHORIZED/error states the rest of the app handles.
 
 ## Day 20 -- Events, push notifications
 - [x] Events screen (in-app history)
-- [ ] Push notifications -- **intentionally incomplete, documented in
-      `src/notifications/README.md`**. Token registration + permission request exist; the actual
-      FCM wiring was never installed because there's no real Firebase config
-      (`google-services.json`/`GoogleService-Info.plist`) for this app yet, and installing the
-      native package without it breaks the Android build. Blocked on the client providing Firebase
-      credentials -- not a bug, not part of this freeze.
+- [x] Push client wiring -- FCM is configured for `alarmas-tausend-app`
+      (`google-services.json` and `GoogleService-Info.plist`, both gitignored). Android debug
+      builds obtain an FCM token. iOS configures the default Firebase app; an Apple Silicon
+      simulator cannot complete APNs registration, so device delivery still needs a physical
+      iPhone plus the APNs key and the backend service account. See `src/notifications/README.md`.
 
 ## Day 21 -- Custom messages, contact phone
 - [x] Custom messages screen (SMS-only, no backend equivalent by design)
@@ -106,7 +105,8 @@ endpoint, and handles the UNAUTHORIZED/error states the rest of the app handles.
 
 ## Open items carried into Phase 5
 1. **Icons** (Day 24 PM) -- decision needed: ship as-is, or add an icon library before store assets.
-2. **Push notifications** (Day 20 PM) -- blocked on the client supplying real Firebase credentials
-   for `com.alarmastausend.tausend`; see `src/notifications/README.md` for the exact remaining steps.
+2. **Push delivery** (Day 20 PM) -- the app is registered with `alarmas-tausend-app` and Android
+   can obtain an FCM token. Sending still needs the backend `firebase-adminsdk.json`, and iOS
+   delivery needs an APNs key in Firebase plus a physical iPhone. See `src/notifications/README.md`.
 3. Everything else in this checklist is functionally complete and passed static verification.
    Day 26's live-device regression pass is the first time any of this actually runs on hardware.
