@@ -186,6 +186,286 @@
 			remoteGlobalIDString = 5B654B4B042BA7DC93766943A643E42B;
 			remoteInfo = Subproject;
 		};
+		9290A7CA30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 188190F261215759C037D894397BC47C;
+			remoteInfo = AsyncStorage;
+		};
+		9290A7CC30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = BA022071050F26B00903DB05243B49DC;
+			remoteInfo = "AsyncStorage-AsyncStorage_resources";
+		};
+		9290A7CE30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3501832F51E21BCD681DC315B3424B43;
+			remoteInfo = BVLinearGradient;
+		};
+		9290A7D030BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 6CBEFE4F9E22AFDC6347A739BB35FF8C;
+			remoteInfo = CocoaAsyncSocket;
+		};
+		9290A7D230BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = E2B63D462DB7F827C4B11FD51E4F8E2D;
+			remoteInfo = FirebaseCore;
+		};
+		9290A7D430BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8BB937B1C0DFFCF92F41861C2BC54DDA;
+			remoteInfo = "FirebaseCore-FirebaseCore_Privacy";
+		};
+		9290A7D630BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AEF1DC80F0EB62580B81D18786BAF924;
+			remoteInfo = FirebaseCoreExtension;
+		};
+		9290A7D830BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = ECAC028550A03412C51913B85686D98B;
+			remoteInfo = "FirebaseCoreExtension-FirebaseCoreExtension_Privacy";
+		};
+		9290A7DA30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 148D0F9E8C7373FEAF40D800FC5F1BAA;
+			remoteInfo = FirebaseCoreInternal;
+		};
+		9290A7DC30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 4DB03FD262B678178A44272143846563;
+			remoteInfo = "FirebaseCoreInternal-FirebaseCoreInternal_Privacy";
+		};
+		9290A7DE30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 13C8C8B254851998F9289F71229B28A2;
+			remoteInfo = FirebaseInstallations;
+		};
+		9290A7E030BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 47C581450CDB4A6111CB97EEE0711A8C;
+			remoteInfo = "FirebaseInstallations-FirebaseInstallations_Privacy";
+		};
+		9290A7E230BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 5B654B4B042BA7DC93766943A643E42B;
+			remoteInfo = FirebaseMessaging;
+		};
+		9290A7E430BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = B0B6501341FD6783C6874C54AB31A9CF;
+			remoteInfo = "FirebaseMessaging-FirebaseMessaging_Privacy";
+		};
+		9290A7E630BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 856B5CD56F194FAD26EA91620B66D614;
+			remoteInfo = GoogleDataTransport;
+		};
+		9290A7E830BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = F73AA961F4AEFF2B46B00AE435DF6BE3;
+			remoteInfo = "GoogleDataTransport-GoogleDataTransport_Privacy";
+		};
+		9290A7EA30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = B43874C6CBB50E7134FBEC24BABFE14F;
+			remoteInfo = GoogleUtilities;
+		};
+		9290A7EC30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 44E291D18340EAC3F761346198515323;
+			remoteInfo = "GoogleUtilities-GoogleUtilities_Privacy";
+		};
+		9290A7EE30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 06FC5C9CF96D60C50FCD47D339C91951;
+			remoteInfo = nanopb;
+		};
+		9290A7F030BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3227F3FC45681D7CEE5D1355A532398A;
+			remoteInfo = "nanopb-nanopb_Privacy";
+		};
+		9290A7F230BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 170DEDA6518CFB7F18387C401604DD4B;
+			remoteInfo = "Pods-TausendMobile";
+		};
+		9290A7F430BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3347A1AB6546F0A3977529B8F199DC41;
+			remoteInfo = PromisesObjC;
+		};
+		9290A7F630BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3F238BB22C5201CE689CAF2F766AED95;
+			remoteInfo = "PromisesObjC-FBLPromises_Privacy";
+		};
+		9290A7F830BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = BB214EC5C784D0D6F134C8412AE88BD7;
+			remoteInfo = "React-Core-React-Core_privacy";
+		};
+		9290A7FA30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = E29ADDC93B6DED49A5C18F17348381B1;
+			remoteInfo = "React-cxxreact-React-cxxreact_privacy";
+		};
+		9290A7FC30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 467EB07BB1D9636C6348DE0824CE8973;
+			remoteInfo = "react-native-geolocation";
+		};
+		9290A7FE30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = CC9CF62342D0D8A46D8176D06AABE411;
+			remoteInfo = "react-native-image-picker";
+		};
+		9290A80030BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 93321B8A1C6441553EACB77C23BF2E9F;
+			remoteInfo = "react-native-image-picker-RNImagePickerPrivacyInfo";
+		};
+		9290A80230BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 52FCF98CEFF94C742080B6965D537AD0;
+			remoteInfo = "react-native-safe-area-context";
+		};
+		9290A80430BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 075C143A26AB7AE5EC4569B9D9DACF50;
+			remoteInfo = "react-native-tcp-socket";
+		};
+		9290A80630BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 465B54D099DA907E9393A94952E2D214;
+			remoteInfo = "React-timing-React-timing_privacy";
+		};
+		9290A80830BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C07C429E887D0FBD7D457208EF1B14CD;
+			remoteInfo = ReactAppDependencyProvider;
+		};
+		9290A80A30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 0CEF74A24ECE8AEEF7B1E27B305D2DDC;
+			remoteInfo = ReactCodegen;
+		};
+		9290A80C30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 18D0B1E13C69654196028DD6EDCC3452;
+			remoteInfo = RNFBApp;
+		};
+		9290A80E30BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8C1EA40EBD30D734BFD7F4BC6E754BB9;
+			remoteInfo = RNFBMessaging;
+		};
+		9290A81030BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8F65F9361F2069CF9E9D751272968DE4;
+			remoteInfo = RNGestureHandler;
+		};
+		9290A81230BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9311D14EE470834D0E1A7E684D52BB29;
+			remoteInfo = RNKeychain;
+		};
+		9290A81430BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 5B19A7C210546379C782548889E6807B;
+			remoteInfo = RNNotifee;
+		};
+		9290A81630BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 50B5347C9A6E93B7D4CFC3673BA6FB7E;
+			remoteInfo = RNScreens;
+		};
+		9290A81830BF2F10001FAB21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 5E7144150BE4431F68D5FE0307760FF8;
+			remoteInfo = RNWifi;
+		};
 		A0788A33C2FF1D40A0BA37CB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 44B839783193F022D763C737 /* Pods.xcodeproj */;
@@ -451,6 +731,46 @@
 		D18C3C511A1145338D70A406 /* PodProducts */ = {
 			isa = PBXGroup;
 			children = (
+				9290A7CB30BF2F10001FAB21 /* libAsyncStorage.a */,
+				9290A7CD30BF2F10001FAB21 /* AsyncStorage_resources.bundle */,
+				9290A7CF30BF2F10001FAB21 /* libBVLinearGradient.a */,
+				9290A7D130BF2F10001FAB21 /* libCocoaAsyncSocket.a */,
+				9290A7D330BF2F10001FAB21 /* libFirebaseCore.a */,
+				9290A7D530BF2F10001FAB21 /* FirebaseCore_Privacy.bundle */,
+				9290A7D730BF2F10001FAB21 /* libFirebaseCoreExtension.a */,
+				9290A7D930BF2F10001FAB21 /* FirebaseCoreExtension_Privacy.bundle */,
+				9290A7DB30BF2F10001FAB21 /* libFirebaseCoreInternal.a */,
+				9290A7DD30BF2F10001FAB21 /* FirebaseCoreInternal_Privacy.bundle */,
+				9290A7DF30BF2F10001FAB21 /* libFirebaseInstallations.a */,
+				9290A7E130BF2F10001FAB21 /* FirebaseInstallations_Privacy.bundle */,
+				9290A7E330BF2F10001FAB21 /* libFirebaseMessaging.a */,
+				9290A7E530BF2F10001FAB21 /* FirebaseMessaging_Privacy.bundle */,
+				9290A7E730BF2F10001FAB21 /* libGoogleDataTransport.a */,
+				9290A7E930BF2F10001FAB21 /* GoogleDataTransport_Privacy.bundle */,
+				9290A7EB30BF2F10001FAB21 /* libGoogleUtilities.a */,
+				9290A7ED30BF2F10001FAB21 /* GoogleUtilities_Privacy.bundle */,
+				9290A7EF30BF2F10001FAB21 /* libnanopb.a */,
+				9290A7F130BF2F10001FAB21 /* nanopb_Privacy.bundle */,
+				9290A7F330BF2F10001FAB21 /* libPods-TausendMobile.a */,
+				9290A7F530BF2F10001FAB21 /* libPromisesObjC.a */,
+				9290A7F730BF2F10001FAB21 /* FBLPromises_Privacy.bundle */,
+				9290A7F930BF2F10001FAB21 /* React-Core_privacy.bundle */,
+				9290A7FB30BF2F10001FAB21 /* React-cxxreact_privacy.bundle */,
+				9290A7FD30BF2F10001FAB21 /* libreact-native-geolocation.a */,
+				9290A7FF30BF2F10001FAB21 /* libreact-native-image-picker.a */,
+				9290A80130BF2F10001FAB21 /* RNImagePickerPrivacyInfo.bundle */,
+				9290A80330BF2F10001FAB21 /* libreact-native-safe-area-context.a */,
+				9290A80530BF2F10001FAB21 /* libreact-native-tcp-socket.a */,
+				9290A80730BF2F10001FAB21 /* React-timing_privacy.bundle */,
+				9290A80930BF2F10001FAB21 /* libReactAppDependencyProvider.a */,
+				9290A80B30BF2F10001FAB21 /* libReactCodegen.a */,
+				9290A80D30BF2F10001FAB21 /* libRNFBApp.a */,
+				9290A80F30BF2F10001FAB21 /* libRNFBMessaging.a */,
+				9290A81130BF2F10001FAB21 /* libRNGestureHandler.a */,
+				9290A81330BF2F10001FAB21 /* libRNKeychain.a */,
+				9290A81530BF2F10001FAB21 /* libRNNotifee.a */,
+				9290A81730BF2F10001FAB21 /* libRNScreens.a */,
+				9290A81930BF2F10001FAB21 /* libRNWifi.a */,
 			);
 			name = PodProducts;
 			sourceTree = "<group>";
@@ -507,10 +827,6 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = 83CBBA001A601CBA00E9B192 /* Products */;
-					ProjectRef = 44B839783193F022D763C737 /* Pods.xcodeproj */;
-				},
-				{
 					ProductGroup = D18C3C511A1145338D70A406 /* PodProducts */;
 					ProjectRef = 44B839783193F022D763C737 /* Pods.xcodeproj */;
 				},
@@ -560,7 +876,7 @@
 		};
 		0B995281522637BBD8F94DC0 /* FirebaseCoreInternal_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = FirebaseCoreInternal_Privacy.bundle;
 			remoteRef = BD74EC84F54003C03AC0726A /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -588,7 +904,7 @@
 		};
 		2A458C4DCB3D853D6511B5EB /* AsyncStorage_resources.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = AsyncStorage_resources.bundle;
 			remoteRef = 8B8343AA3693921723D9BDDA /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -609,7 +925,7 @@
 		};
 		2B5D7E242EDC19907A0FC444 /* FirebaseCoreExtension_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = FirebaseCoreExtension_Privacy.bundle;
 			remoteRef = 0F888A91C773C31272166E43 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -623,7 +939,7 @@
 		};
 		3AAD4417C3E888222EA97FF6 /* GoogleDataTransport_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = GoogleDataTransport_Privacy.bundle;
 			remoteRef = 19E6E239E69267EFC40CB144 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -656,9 +972,289 @@
 			remoteRef = 2B05952354A8657CC43AA521 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		9290A7CB30BF2F10001FAB21 /* libAsyncStorage.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libAsyncStorage.a;
+			remoteRef = 9290A7CA30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7CD30BF2F10001FAB21 /* AsyncStorage_resources.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = AsyncStorage_resources.bundle;
+			remoteRef = 9290A7CC30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7CF30BF2F10001FAB21 /* libBVLinearGradient.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libBVLinearGradient.a;
+			remoteRef = 9290A7CE30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7D130BF2F10001FAB21 /* libCocoaAsyncSocket.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libCocoaAsyncSocket.a;
+			remoteRef = 9290A7D030BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7D330BF2F10001FAB21 /* libFirebaseCore.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libFirebaseCore.a;
+			remoteRef = 9290A7D230BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7D530BF2F10001FAB21 /* FirebaseCore_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = FirebaseCore_Privacy.bundle;
+			remoteRef = 9290A7D430BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7D730BF2F10001FAB21 /* libFirebaseCoreExtension.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libFirebaseCoreExtension.a;
+			remoteRef = 9290A7D630BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7D930BF2F10001FAB21 /* FirebaseCoreExtension_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = FirebaseCoreExtension_Privacy.bundle;
+			remoteRef = 9290A7D830BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7DB30BF2F10001FAB21 /* libFirebaseCoreInternal.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libFirebaseCoreInternal.a;
+			remoteRef = 9290A7DA30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7DD30BF2F10001FAB21 /* FirebaseCoreInternal_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = FirebaseCoreInternal_Privacy.bundle;
+			remoteRef = 9290A7DC30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7DF30BF2F10001FAB21 /* libFirebaseInstallations.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libFirebaseInstallations.a;
+			remoteRef = 9290A7DE30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7E130BF2F10001FAB21 /* FirebaseInstallations_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = FirebaseInstallations_Privacy.bundle;
+			remoteRef = 9290A7E030BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7E330BF2F10001FAB21 /* libFirebaseMessaging.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libFirebaseMessaging.a;
+			remoteRef = 9290A7E230BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7E530BF2F10001FAB21 /* FirebaseMessaging_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = FirebaseMessaging_Privacy.bundle;
+			remoteRef = 9290A7E430BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7E730BF2F10001FAB21 /* libGoogleDataTransport.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libGoogleDataTransport.a;
+			remoteRef = 9290A7E630BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7E930BF2F10001FAB21 /* GoogleDataTransport_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = GoogleDataTransport_Privacy.bundle;
+			remoteRef = 9290A7E830BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7EB30BF2F10001FAB21 /* libGoogleUtilities.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libGoogleUtilities.a;
+			remoteRef = 9290A7EA30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7ED30BF2F10001FAB21 /* GoogleUtilities_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = GoogleUtilities_Privacy.bundle;
+			remoteRef = 9290A7EC30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7EF30BF2F10001FAB21 /* libnanopb.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libnanopb.a;
+			remoteRef = 9290A7EE30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7F130BF2F10001FAB21 /* nanopb_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = nanopb_Privacy.bundle;
+			remoteRef = 9290A7F030BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7F330BF2F10001FAB21 /* libPods-TausendMobile.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libPods-TausendMobile.a";
+			remoteRef = 9290A7F230BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7F530BF2F10001FAB21 /* libPromisesObjC.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libPromisesObjC.a;
+			remoteRef = 9290A7F430BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7F730BF2F10001FAB21 /* FBLPromises_Privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = FBLPromises_Privacy.bundle;
+			remoteRef = 9290A7F630BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7F930BF2F10001FAB21 /* React-Core_privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = "React-Core_privacy.bundle";
+			remoteRef = 9290A7F830BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7FB30BF2F10001FAB21 /* React-cxxreact_privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = "React-cxxreact_privacy.bundle";
+			remoteRef = 9290A7FA30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7FD30BF2F10001FAB21 /* libreact-native-geolocation.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libreact-native-geolocation.a";
+			remoteRef = 9290A7FC30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A7FF30BF2F10001FAB21 /* libreact-native-image-picker.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libreact-native-image-picker.a";
+			remoteRef = 9290A7FE30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80130BF2F10001FAB21 /* RNImagePickerPrivacyInfo.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = RNImagePickerPrivacyInfo.bundle;
+			remoteRef = 9290A80030BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80330BF2F10001FAB21 /* libreact-native-safe-area-context.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libreact-native-safe-area-context.a";
+			remoteRef = 9290A80230BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80530BF2F10001FAB21 /* libreact-native-tcp-socket.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libreact-native-tcp-socket.a";
+			remoteRef = 9290A80430BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80730BF2F10001FAB21 /* React-timing_privacy.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = "React-timing_privacy.bundle";
+			remoteRef = 9290A80630BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80930BF2F10001FAB21 /* libReactAppDependencyProvider.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libReactAppDependencyProvider.a;
+			remoteRef = 9290A80830BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80B30BF2F10001FAB21 /* libReactCodegen.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libReactCodegen.a;
+			remoteRef = 9290A80A30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80D30BF2F10001FAB21 /* libRNFBApp.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNFBApp.a;
+			remoteRef = 9290A80C30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A80F30BF2F10001FAB21 /* libRNFBMessaging.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNFBMessaging.a;
+			remoteRef = 9290A80E30BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A81130BF2F10001FAB21 /* libRNGestureHandler.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNGestureHandler.a;
+			remoteRef = 9290A81030BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A81330BF2F10001FAB21 /* libRNKeychain.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNKeychain.a;
+			remoteRef = 9290A81230BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A81530BF2F10001FAB21 /* libRNNotifee.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNNotifee.a;
+			remoteRef = 9290A81430BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A81730BF2F10001FAB21 /* libRNScreens.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNScreens.a;
+			remoteRef = 9290A81630BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9290A81930BF2F10001FAB21 /* libRNWifi.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNWifi.a;
+			remoteRef = 9290A81830BF2F10001FAB21 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		97772BF00A450C632D224432 /* nanopb_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = nanopb_Privacy.bundle;
 			remoteRef = A6CA4B4F41FC103D16F8C512 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -679,7 +1275,7 @@
 		};
 		A9E3FC77AD0DC0C00F92C1B6 /* React-timing_privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = "React-timing_privacy.bundle";
 			remoteRef = 4AA70F77C6DE9E2FDADE1376 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -714,7 +1310,7 @@
 		};
 		BFD6CF8C0CEB5381BA25588A /* FirebaseInstallations_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = FirebaseInstallations_Privacy.bundle;
 			remoteRef = A0788A33C2FF1D40A0BA37CB /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -728,7 +1324,7 @@
 		};
 		C370C220E0BD15DC38672E95 /* GoogleUtilities_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = GoogleUtilities_Privacy.bundle;
 			remoteRef = 274FC7CCEA697817F3913D4F /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -742,14 +1338,14 @@
 		};
 		DE17B12E14281780CDAB7E0E /* FBLPromises_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = FBLPromises_Privacy.bundle;
 			remoteRef = 39504A43BC2BACBF59158774 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		E065336936DD4F0F84B17105 /* React-cxxreact_privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = "React-cxxreact_privacy.bundle";
 			remoteRef = B1949DD6828814AB4348773B /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -763,14 +1359,14 @@
 		};
 		E2CDC5135412B75C8DB42323 /* FirebaseMessaging_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = FirebaseMessaging_Privacy.bundle;
 			remoteRef = BDCA4AA13C1A58AF18C0B491 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		E3A3412D67D9BF5603B70347 /* RNImagePickerPrivacyInfo.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = RNImagePickerPrivacyInfo.bundle;
 			remoteRef = 6C4F60E2A4CD360C952A9AE0 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -784,14 +1380,14 @@
 		};
 		E99B4DA6C860C92E7C87792A /* React-Core_privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = "React-Core_privacy.bundle";
 			remoteRef = 014DF15B6EF20EF460EEE6AB /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		F4A508C178DDD9147441DF72 /* FirebaseCore_Privacy.bundle */ = {
 			isa = PBXReferenceProxy;
-			fileType = "wrapper.plug-in";
+			fileType = wrapper.cfbundle;
 			path = FirebaseCore_Privacy.bundle;
 			remoteRef = 33E85A9B24D34014C47DBD46 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
@@ -948,10 +1544,12 @@
 				CODE_SIGN_ENTITLEMENTS = TausendMobile/TausendMobile.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = QH3FN2PRF9;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = TausendMobile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mi Alarma IP";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_PREPROCESS = YES;
 				INFOPLIST_PREPROCESSOR_DEFINITIONS = "ALLOW_INSECURE_HTTP=1";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -959,7 +1557,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -985,16 +1583,18 @@
 				CODE_SIGN_ENTITLEMENTS = TausendMobile/TausendMobile.release.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = QH3FN2PRF9;
 				INFOPLIST_FILE = TausendMobile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mi Alarma IP";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_PREPROCESS = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
