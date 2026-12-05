@@ -1544,7 +1544,7 @@
 				CODE_SIGN_ENTITLEMENTS = TausendMobile/TausendMobile.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = QH3FN2PRF9;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = TausendMobile/Info.plist;
@@ -1557,7 +1557,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1583,7 +1583,7 @@
 				CODE_SIGN_ENTITLEMENTS = TausendMobile/TausendMobile.release.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = QH3FN2PRF9;
 				INFOPLIST_FILE = TausendMobile/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Mi Alarma IP";
@@ -1594,7 +1594,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

@@ -16,8 +16,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
     // Reads GoogleService-Info.plist and creates the default Firebase app before JS starts.
-    // Without this, getMessaging() throws and push registration never runs.
-    FirebaseApp.configure()
+    // Without this, getMessaging() throws and push registration never runs. Skip when the
+    // plist is absent or an app already exists: configure() raises an ObjC exception in
+    // those cases, and that kills the process before the first screen.
+    if FirebaseApp.app() == nil,
+       Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
+      FirebaseApp.configure()
+    }
 
     let delegate = ReactNativeDelegate()
     let factory = RCTReactNativeFactory(delegate: delegate)
@@ -36,6 +41,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     return true
   }
+
+  // A physical iPhone calls these as soon as push registration starts, which happens during
+  // launch. The simulator never does. Without the selectors on this Swift delegate, that call
+  // is an unrecognized-selector crash and the app closes immediately.
+  func application(
+    _ application: UIApplication,
+    didRegisterForRemoteNotificationsWithDeviceToken _: Data
+  ) {
+    // The push library swizzles this method and reads the token. The method has to
+    // exist on this delegate so that call has a real selector.
+  }
+
+  func application(
+    _ application: UIApplication,
+    didFailToRegisterForRemoteNotificationsWithError _: Error
+  ) {}
 }
 
 class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
