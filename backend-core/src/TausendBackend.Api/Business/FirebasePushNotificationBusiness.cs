@@ -142,16 +142,7 @@ namespace TausendBackend.Api.Business
             var androidPriority = isAlarm ? "high" : "normal";
             var androidNotificationPriority = isAlarm ? "PRIORITY_MAX" : "PRIORITY_DEFAULT";
 
-            // iOS: ROLLOUT PHASE 1 — see PUSH_ROLLOUT.md
-            // Forcing "default" for ALL iOS notifications (including alarms)
-            // until the new iOS app that bundles alert.caf is widely deployed.
-            // Old iOS clients do not have alert.caf in their bundle; sending it
-            // risks silent alarms on those installs.
-            // TODO(phase-2): once the new iOS build is live in the App Store
-            // and has propagated to users, change this line back to:
-            //     var iosSound = isAlarm ? "alert.caf" : "default";
-            // See PUSH_ROLLOUT.md for the exact flip procedure and test plan.
-            var iosSound = "default";
+            var iosSound = isAlarm ? "alert.caf" : "default";
             var apnsPriority = isAlarm ? "10" : "5";
 
             var apnsHeaders = new Dictionary<string, string>

@@ -170,6 +170,9 @@ export function subscribeToForegroundMessages(): () => void {
             smallIcon: 'ic_notification',
             pressAction: { id: 'default' },
           },
+          ios: {
+            sound: 'alert.caf',
+          },
         })
         .catch(() => {
           // Best-effort: the dialog and vibration below still fire, so a failure here degrades
