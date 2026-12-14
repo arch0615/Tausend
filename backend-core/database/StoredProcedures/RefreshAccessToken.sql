@@ -4,6 +4,8 @@ AS BEGIN
 	SET NOCOUNT ON
 	DECLARE
 		@AccountID BIGINT,
+		@OldRefreshTokenId BIGINT,
+		@NewRefreshTokenId BIGINT,
 		@CurrentUTCDateTime DATETIME,
 		@NewAccessToken UNIQUEIDENTIFIER,
 		@NewRefreshToken UNIQUEIDENTIFIER,
@@ -12,7 +14,7 @@ AS BEGIN
 
 	SELECT @CurrentUTCDateTime = GETUTCDATE()
 
-	SELECT @AccountID = AccountID FROM RefreshTokens
+	SELECT @AccountID = AccountID, @OldRefreshTokenId = RefreshTokenId FROM RefreshTokens
 		WHERE RefreshToken = @TokenGuid
 			AND RevokedDateTime IS NULL
 			AND ExpirationDateTime > @CurrentUTCDateTime
@@ -25,14 +27,18 @@ AS BEGIN
 	-- Rotate: the used refresh token is single-use
 	UPDATE RefreshTokens SET RevokedDateTime = @CurrentUTCDateTime WHERE RefreshToken = @TokenGuid
 
-	SELECT @NewAccessToken = NEWID()
-	DELETE FROM AccessTokens WHERE AccountID = @AccountID
-	INSERT INTO AccessTokens(AccessToken, AccountID, CreatedDateTime, ExpirationDateTime)
-		VALUES (@NewAccessToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 7, @CurrentUTCDateTime))
+	-- Delete only this session's access token so other devices keep theirs
+	DELETE FROM AccessTokens WHERE RefreshTokenId = @OldRefreshTokenId
 
 	SELECT @NewRefreshToken = NEWID()
 	INSERT INTO RefreshTokens(RefreshToken, AccountID, CreatedDateTime, ExpirationDateTime)
 		VALUES (@NewRefreshToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 90, @CurrentUTCDateTime))
+
+	SET @NewRefreshTokenId = SCOPE_IDENTITY()
+
+	SELECT @NewAccessToken = NEWID()
+	INSERT INTO AccessTokens(AccessToken, AccountID, CreatedDateTime, ExpirationDateTime, RefreshTokenId)
+		VALUES (@NewAccessToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 7, @CurrentUTCDateTime), @NewRefreshTokenId)
 
 	SELECT @AccountID AS AccountID, CAST(@NewAccessToken AS CHAR(36)) AS AccessToken, CAST(@NewRefreshToken AS CHAR(36)) AS RefreshToken
 END

@@ -817,6 +817,137 @@ namespace TausendBackend.Api.Migrations
                 ), 0)
             END
             """,
+
+            // Multi-session support: link each access token to the refresh token that owns it,
+            // so RefreshAccessToken and Logout can scope their cleanup to one session instead of
+            // nuking every token for the account. Without this, two devices sharing the same
+            // account silently killed each other's session on the first token refresh -- the
+            // "alert signs out the other phone" bug.
+            """
+            IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE Name = N'RefreshTokenId' AND Object_ID = Object_ID(N'AccessTokens'))
+            BEGIN
+                ALTER TABLE AccessTokens ADD RefreshTokenId BIGINT NULL
+            END
+            """,
+            """
+            CREATE OR ALTER PROCEDURE [dbo].[CreateLoginSession]
+                @AccountId BIGINT
+            AS BEGIN
+                SET NOCOUNT ON
+                DECLARE
+                    @AccessToken UNIQUEIDENTIFIER,
+                    @RefreshToken UNIQUEIDENTIFIER,
+                    @RefreshTokenId BIGINT,
+                    @CurrentUTCDateTime DATETIME,
+                    @Email NVARCHAR(255)
+
+                SELECT @Email = Email FROM Accounts WHERE AccountId = @AccountId AND [Enabled] = 1
+
+                IF @Email IS NULL BEGIN
+                    SELECT CAST(-1 AS BIGINT)
+                    RETURN 0
+                END
+
+                SELECT @CurrentUTCDateTime = GETUTCDATE()
+
+                UPDATE Accounts SET LastLoginDateTime = @CurrentUTCDateTime WHERE AccountId = @AccountId
+
+                SELECT @RefreshToken = NEWID()
+                INSERT INTO RefreshTokens(RefreshToken, AccountID, CreatedDateTime, ExpirationDateTime)
+                VALUES (@RefreshToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 90, @CurrentUTCDateTime))
+
+                SET @RefreshTokenId = SCOPE_IDENTITY()
+
+                SELECT @AccessToken = NEWID()
+                INSERT INTO AccessTokens(AccessToken, AccountID, CreatedDateTime, ExpirationDateTime, RefreshTokenId)
+                VALUES (@AccessToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 7, @CurrentUTCDateTime), @RefreshTokenId)
+
+                SELECT @AccountID, @Email, FirstName, LastName, CAST(@AccessToken AS CHAR(36)), D.Description, D.Identifier, ADP.PIN, D.DeviceId, A.Role,
+                       CASE WHEN D.IsOnline = 1 AND D.LastConnection IS NOT NULL
+                                 AND D.LastConnection > DATEADD(HOUR, -1, GETUTCDATE())
+                            THEN CAST(1 AS BIT) ELSE CAST(0 AS BIT) END,
+                       D.Logo1Base64, D.Logo1MimeType, D.Logo2Base64, D.Logo2MimeType
+                FROM Accounts A
+                LEFT JOIN AccountDevicePins ADP ON ADP.AccountId = @AccountId
+                LEFT JOIN Devices D ON D.DeviceId = ADP.DeviceId AND D.Enabled = 1
+                WHERE A.AccountId = @AccountID
+
+                SELECT DeviceId, [Description], Identifier, Device_PIN, SIM_PIN, PhoneNumber, DeviceType
+                FROM SMS_Devices WHERE AccountId = @AccountId
+
+                SELECT CAST(@RefreshToken AS CHAR(36)) AS RefreshToken
+            END
+            """,
+            """
+            CREATE OR ALTER PROCEDURE [dbo].[RefreshAccessToken]
+                @RefreshToken NVARCHAR(100)
+            AS BEGIN
+                SET NOCOUNT ON
+                DECLARE
+                    @AccountID BIGINT,
+                    @OldRefreshTokenId BIGINT,
+                    @NewRefreshTokenId BIGINT,
+                    @CurrentUTCDateTime DATETIME,
+                    @NewAccessToken UNIQUEIDENTIFIER,
+                    @NewRefreshToken UNIQUEIDENTIFIER,
+                    @TokenGuid UNIQUEIDENTIFIER = TRY_CAST(@RefreshToken AS UNIQUEIDENTIFIER)
+
+                SELECT @CurrentUTCDateTime = GETUTCDATE()
+
+                SELECT @AccountID = AccountID, @OldRefreshTokenId = RefreshTokenId FROM RefreshTokens
+                    WHERE RefreshToken = @TokenGuid
+                        AND RevokedDateTime IS NULL
+                        AND ExpirationDateTime > @CurrentUTCDateTime
+
+                IF ISNULL(@AccountID, 0) < 1 BEGIN
+                    SELECT CAST(-1 AS BIGINT) AS AccountID, CAST(NULL AS CHAR(36)) AS AccessToken, CAST(NULL AS CHAR(36)) AS RefreshToken
+                    RETURN 0
+                END
+
+                UPDATE RefreshTokens SET RevokedDateTime = @CurrentUTCDateTime WHERE RefreshToken = @TokenGuid
+
+                DELETE FROM AccessTokens WHERE RefreshTokenId = @OldRefreshTokenId
+
+                SELECT @NewRefreshToken = NEWID()
+                INSERT INTO RefreshTokens(RefreshToken, AccountID, CreatedDateTime, ExpirationDateTime)
+                    VALUES (@NewRefreshToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 90, @CurrentUTCDateTime))
+
+                SET @NewRefreshTokenId = SCOPE_IDENTITY()
+
+                SELECT @NewAccessToken = NEWID()
+                INSERT INTO AccessTokens(AccessToken, AccountID, CreatedDateTime, ExpirationDateTime, RefreshTokenId)
+                    VALUES (@NewAccessToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 7, @CurrentUTCDateTime), @NewRefreshTokenId)
+
+                SELECT @AccountID AS AccountID, CAST(@NewAccessToken AS CHAR(36)) AS AccessToken, CAST(@NewRefreshToken AS CHAR(36)) AS RefreshToken
+            END
+            """,
+            """
+            CREATE OR ALTER PROCEDURE [dbo].[Logout]
+                @AccessToken NVARCHAR(100),
+                @DeviceToken NVARCHAR(500)
+            AS BEGIN
+                DECLARE @AccountId BIGINT, @RefTokenId BIGINT
+                DECLARE @TokenGuid UNIQUEIDENTIFIER = TRY_CAST(@AccessToken AS UNIQUEIDENTIFIER)
+
+                SELECT @AccountId = AccountId, @RefTokenId = RefreshTokenId
+                FROM AccessTokens WHERE AccessToken = @TokenGuid
+
+                IF ISNULL(@AccountId, 0) = 0 BEGIN
+                    RETURN;
+                END
+
+                DELETE FROM AccountDeviceTokens WHERE AccountId = @AccountId AND DeviceToken = @DeviceToken
+
+                IF @RefTokenId IS NOT NULL
+                    UPDATE RefreshTokens SET RevokedDateTime = GETUTCDATE()
+                        WHERE RefreshTokenId = @RefTokenId AND RevokedDateTime IS NULL
+                ELSE
+                    UPDATE RefreshTokens SET RevokedDateTime = GETUTCDATE()
+                        WHERE AccountId = @AccountId AND RevokedDateTime IS NULL
+
+                DELETE FROM AccessTokens WHERE AccessToken = @TokenGuid
+            END
+            """,
         };
     }
 }

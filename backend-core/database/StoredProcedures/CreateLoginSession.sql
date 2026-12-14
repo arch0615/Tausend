@@ -1,6 +1,12 @@
 -- Issues an access/refresh token pair for an ALREADY-AUTHENTICATED account.
 -- Credential verification happens in AccountDao (bcrypt can't be checked in T-SQL),
 -- so this proc trusts @AccountId and only re-checks that the account is still enabled.
+--
+-- Each login creates a fresh, independent token pair so multiple devices can hold
+-- concurrent sessions without interfering with each other. The previous logic reused
+-- existing tokens, which meant two devices sharing the same account received the same
+-- refresh token; whichever device refreshed first revoked that token and silently
+-- killed the other device's session (the "alert signs out the other phone" bug).
 CREATE PROCEDURE [dbo].[CreateLoginSession]
 	@AccountId BIGINT
 AS BEGIN
@@ -8,6 +14,7 @@ AS BEGIN
 	DECLARE
 		@AccessToken UNIQUEIDENTIFIER,
 		@RefreshToken UNIQUEIDENTIFIER,
+		@RefreshTokenId BIGINT,
 		@CurrentUTCDateTime DATETIME,
 		@Email NVARCHAR(255)
 
@@ -22,26 +29,15 @@ AS BEGIN
 
 	UPDATE Accounts SET LastLoginDateTime = @CurrentUTCDateTime WHERE AccountId = @AccountId
 
-	-- Access token: short-lived, reused while still valid
-	SELECT TOP 1 @AccessToken = AccessToken FROM AccessTokens
-		  WHERE AccountID = @AccountID AND ExpirationDateTime > @CurrentUTCDateTime
+	SELECT @RefreshToken = NEWID()
+	INSERT INTO RefreshTokens(RefreshToken, AccountID, CreatedDateTime, ExpirationDateTime)
+	VALUES (@RefreshToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 90, @CurrentUTCDateTime))
 
-	IF @AccessToken IS NULL BEGIN
-		SELECT @AccessToken = NEWID()
-		DELETE FROM AccessTokens WHERE AccountID = @AccountID
-		INSERT INTO AccessTokens(AccessToken, AccountID, CreatedDateTime, ExpirationDateTime)
-		VALUES (@AccessToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 7, @CurrentUTCDateTime))
-	END
+	SET @RefreshTokenId = SCOPE_IDENTITY()
 
-	-- Refresh token: long-lived, reused while still valid and not revoked
-	SELECT TOP 1 @RefreshToken = RefreshToken FROM RefreshTokens
-		  WHERE AccountID = @AccountID AND RevokedDateTime IS NULL AND ExpirationDateTime > @CurrentUTCDateTime
-
-	IF @RefreshToken IS NULL BEGIN
-		SELECT @RefreshToken = NEWID()
-		INSERT INTO RefreshTokens(RefreshToken, AccountID, CreatedDateTime, ExpirationDateTime)
-		VALUES (@RefreshToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 90, @CurrentUTCDateTime))
-	END
+	SELECT @AccessToken = NEWID()
+	INSERT INTO AccessTokens(AccessToken, AccountID, CreatedDateTime, ExpirationDateTime, RefreshTokenId)
+	VALUES (@AccessToken, @AccountID, @CurrentUTCDateTime, DATEADD(DAY, 7, @CurrentUTCDateTime), @RefreshTokenId)
 
 	SELECT @AccountID, @Email, FirstName, LastName, CAST(@AccessToken AS CHAR(36)), D.Description, D.Identifier, ADP.PIN, D.DeviceId, A.Role, D.IsOnline, D.Logo1Base64, D.Logo1MimeType, D.Logo2Base64, D.Logo2MimeType
 	FROM Accounts A
